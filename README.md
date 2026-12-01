@@ -2,7 +2,7 @@
 
 Sitio para fans de Star Wars hecho con React y Next.js. Lista los personajes de la API pública de SWAPI GraphQL y, al abrir uno, muestra las películas en las que aparece, quién dirigió cada una y los planetas que salen en ellas.
 
-**Sitio desplegado:** _pendiente, agregar aquí el enlace de Vercel_
+**Sitio desplegado:** https://pruebafront-arquib.vercel.app
 
 **API:** https://swapi-graphql.netlify.app/graphql
 
@@ -180,11 +180,23 @@ Cada rama sale de la anterior y entra a `main` con su Pull Request, en ese orden
 
 ## Despliegue
 
-El proyecto está listo para Vercel sin configuración extra:
+Está desplegado en Vercel (plan Hobby) en https://pruebafront-arquib.vercel.app.
+
+- El proyecto de Vercel está conectado a este repositorio: cada push a `main` despliega a producción y cada Pull Request genera un deploy de preview.
+- No necesita variables de entorno. Vercel detecta Next.js solo y no hay `vercel.json`.
+
+Para desplegarlo en otra cuenta:
 
 1. Importar el repositorio en https://vercel.com/new.
-2. Framework: Next.js (se detecta solo). No hace falta configurar variables de entorno.
+2. Dejar la configuración que detecta para Next.js.
 3. Deploy.
+
+También se puede desplegar desde la terminal con la CLI:
+
+```bash
+npx vercel link     # asocia la carpeta a un proyecto de Vercel
+npx vercel --prod   # despliega a producción
+```
 
 ## Qué mejoraría con más tiempo
 
