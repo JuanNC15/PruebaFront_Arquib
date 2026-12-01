@@ -1,3 +1,7 @@
+// Tiene que ser client: desde un Server Component, Skeleton.Avatar llega
+// como undefined porque las sub-propiedades no cruzan la frontera de RSC
+'use client';
+
 import { Skeleton } from 'antd';
 import styles from './CharacterDetail.module.css';
 
