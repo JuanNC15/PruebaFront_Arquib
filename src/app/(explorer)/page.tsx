@@ -1,8 +1,5 @@
+// El listado vive en el layout del grupo para que no se desmonte al abrir
+// un personaje. En "/" no hay nada extra que mostrar.
 export default function HomePage() {
-  return (
-    <main>
-      <h1>Archivo Galáctico</h1>
-      <p>Aquí va el listado de personajes.</p>
-    </main>
-  );
+  return null;
 }
