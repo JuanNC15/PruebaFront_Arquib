@@ -199,8 +199,22 @@ Trabajé con una rama por funcionalidad y commits con [Conventional Commits](htt
 8. `docs/readme`: este archivo
 9. `feat/paleta-poster`: paleta del póster de 1997 y tarjetas más grandes
 10. `docs/enlace-vercel`: enlace al sitio y badges al inicio del README
+11. `docs/credito-ia`: crédito a la herramienta de IA usada
 
 Cada rama sale de la anterior y entra a `main` con su Pull Request, en ese orden.
+
+## Uso de IA
+
+El enunciado permite usar herramientas de IA, así que trabajé con **[Claude](https://claude.com/claude-code)** (Claude Code, de Anthropic) como asistente durante el desarrollo. Por eso Claude aparece como colaborador del repositorio.
+
+Lo usé para:
+
+- Revisar la API y detectar que `person.filmConnection` y los datos biográficos venían vacíos.
+- Armar la estructura inicial de componentes, hooks y queries.
+- Escribir los tests y revisar el contraste de la paleta de colores.
+- Probar los flujos en el navegador: abrir y cerrar el modal, entrada directa, búsqueda y móvil.
+
+Revisé las decisiones técnicas de este README y puedo explicarlas y modificarlas en la entrevista.
 
 ## Despliegue
 
