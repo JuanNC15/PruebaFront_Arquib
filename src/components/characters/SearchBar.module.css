@@ -11,7 +11,7 @@
 }
 
 .pending {
-  color: var(--color-yellow);
+  color: var(--color-primary);
   animation: pulse 0.9s ease-in-out infinite;
 }
 

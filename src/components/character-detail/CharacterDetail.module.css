@@ -2,7 +2,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--color-yellow);
+  color: var(--color-primary);
   font-weight: 600;
 }
 
@@ -34,7 +34,7 @@
   font-family: var(--font-display), sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-yellow);
+  color: var(--color-primary);
   background: radial-gradient(circle at 30% 30%, #2b2f3d, #12151d);
   border: 1px solid var(--color-border);
   flex-shrink: 0;
@@ -126,8 +126,8 @@
 .episode {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #111;
-  background: var(--color-yellow);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
   padding: 2px 8px;
   border-radius: 999px;
 }
