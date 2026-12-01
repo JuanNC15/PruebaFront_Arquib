@@ -1,3 +1,7 @@
+// los íconos de antd no traen 'use client', y estos estados también se usan
+// desde archivos del servidor como not-found.tsx
+'use client';
+
 import { Button } from 'antd';
 import { ExclamationCircleOutlined, InboxOutlined, ReloadOutlined } from '@ant-design/icons';
 import styles from './StatusMessage.module.css';

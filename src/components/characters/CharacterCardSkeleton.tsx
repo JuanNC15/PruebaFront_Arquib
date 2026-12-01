@@ -1,3 +1,5 @@
+'use client';
+
 import { Skeleton } from 'antd';
 import styles from './CharacterCard.module.css';
 
