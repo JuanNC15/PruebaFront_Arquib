@@ -1,10 +1,18 @@
 # Archivo Galáctico
 
+[![Desplegado en Vercel](https://img.shields.io/badge/Vercel-desplegado-0e090c?logo=vercel&logoColor=white)](https://pruebafront-arquib.vercel.app)
+[![CI](https://github.com/JuanNC15/PruebaFront_Arquib/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanNC15/PruebaFront_Arquib/actions/workflows/ci.yml)
+
 Sitio para fans de Star Wars hecho con React y Next.js. Lista los personajes de la API pública de SWAPI GraphQL y, al abrir uno, muestra las películas en las que aparece, quién dirigió cada una y los planetas que salen en ellas.
 
-**Sitio desplegado:** https://pruebafront-arquib.vercel.app
+### Ver el sitio: https://pruebafront-arquib.vercel.app
 
-**API:** https://swapi-graphql.netlify.app/graphql
+| | Enlace |
+|---|---|
+| Sitio desplegado (Vercel) | https://pruebafront-arquib.vercel.app |
+| Entrada directa a un personaje | https://pruebafront-arquib.vercel.app/characters/cGVvcGxlOjE= |
+| Repositorio | https://github.com/JuanNC15/PruebaFront_Arquib |
+| API GraphQL | https://swapi-graphql.netlify.app/graphql |
 
 ---
 
@@ -190,6 +198,7 @@ Trabajé con una rama por funcionalidad y commits con [Conventional Commits](htt
 7. `test/componentes`: Vitest, RTL y CI
 8. `docs/readme`: este archivo
 9. `feat/paleta-poster`: paleta del póster de 1997 y tarjetas más grandes
+10. `docs/enlace-vercel`: enlace al sitio y badges al inicio del README
 
 Cada rama sale de la anterior y entra a `main` con su Pull Request, en ese orden.
 
