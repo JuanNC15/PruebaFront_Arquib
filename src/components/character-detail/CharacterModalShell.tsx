@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { Modal } from 'antd';
 import styles from './CharacterDetail.module.css';
@@ -8,6 +8,17 @@ import styles from './CharacterDetail.module.css';
 type Props = {
   children: React.ReactNode;
 };
+
+const noopSubscribe = () => () => {};
+
+// true solo cuando ya estamos en el navegador y React terminó de hidratar
+function useIsClient() {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+}
 
 /**
  * El "marco" del modal. Vive en el layout de /characters/[id], así que no se
@@ -17,10 +28,14 @@ type Props = {
 export function CharacterModalShell({ children }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(true);
+  // El portal de antd no renderiza nada en el servidor. Si lo abrimos durante
+  // la hidratación React se queja de que el HTML no coincide, así que
+  // esperamos a estar en el cliente.
+  const isClient = useIsClient();
 
   return (
     <Modal
-      open={open}
+      open={isClient && open}
       title={<span className={styles.modalTitle}>Ficha del personaje</span>}
       onCancel={() => setOpen(false)}
       // primero dejamos que termine la animación de cierre y después volvemos al listado
