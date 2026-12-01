@@ -7,7 +7,7 @@
   padding: 48px 20px;
   border: 1px dashed var(--color-border);
   border-radius: 14px;
-  background: rgba(16, 19, 27, 0.6);
+  background: rgba(26, 17, 20, 0.6);
 }
 
 .icon {
@@ -16,7 +16,7 @@
 }
 
 .error {
-  color: #ff6b6b;
+  color: var(--color-danger);
 }
 
 .title {

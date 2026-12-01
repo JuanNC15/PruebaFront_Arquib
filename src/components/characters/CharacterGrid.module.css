@@ -3,12 +3,14 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  /* 300px de mínimo: en escritorio quedan 3 o 4 por fila según el ancho */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 680px) {
   .grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
 }

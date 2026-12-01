@@ -1,12 +1,23 @@
 :root {
-  --color-yellow: #ffe81f;
-  --color-bg: #07080c;
-  --color-surface: #10131b;
-  --color-surface-raised: #161a24;
-  --color-border: #232838;
-  --color-text: #ece9df;
-  --color-text-muted: #9aa0ae;
-  --content-width: 1200px;
+  /* paleta del póster de 1997, ver src/theme/theme.ts */
+  --color-fire-brick: #b13214;
+  --color-peru: #d7935e;
+  --color-slate-blue: #5b54a0;
+  --color-sienna: #6e3430;
+  --color-black: #0e090c;
+
+  /* roles */
+  --color-primary: var(--color-peru);
+  --color-primary-hover: #e4a978;
+  --color-on-primary: var(--color-black);
+  --color-bg: var(--color-black);
+  --color-surface: #1a1114;
+  --color-surface-raised: #231719;
+  --color-border: #3a2427;
+  --color-text: #f3e7da;
+  --color-text-muted: #b8a496;
+  --color-danger: #e8664a;
+  --content-width: 1280px;
   color-scheme: dark;
 }
 
@@ -26,9 +37,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  /* el resplandor violeta y rojizo imita la nebulosa del póster */
   background:
-    radial-gradient(1200px 500px at 50% -200px, rgba(255, 232, 31, 0.07), transparent 70%),
+    radial-gradient(1100px 520px at 20% -180px, rgba(91, 84, 160, 0.32), transparent 70%),
+    radial-gradient(900px 480px at 90% -120px, rgba(177, 50, 20, 0.2), transparent 70%),
     var(--color-bg);
+  background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -50,7 +64,7 @@ h3 {
 
 /* foco visible para quien navega con teclado */
 :focus-visible {
-  outline: 2px solid var(--color-yellow);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -61,8 +75,8 @@ h3 {
   z-index: 100;
   padding: 8px 14px;
   border-radius: 8px;
-  background: var(--color-yellow);
-  color: #111;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-weight: 600;
   text-decoration: none;
 }
@@ -76,14 +90,14 @@ h3 {
   display: inline-block;
   padding: 8px 18px;
   border-radius: 8px;
-  background: var(--color-yellow);
-  color: #111;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-weight: 600;
   text-decoration: none;
 }
 
 .button-link:hover {
-  background: #fff176;
+  background: var(--color-primary-hover);
 }
 
 .sr-only {

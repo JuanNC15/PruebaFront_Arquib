@@ -2,7 +2,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--color-yellow);
+  color: var(--color-primary);
   font-weight: 600;
 }
 
@@ -34,9 +34,11 @@
   font-family: var(--font-display), sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-yellow);
-  background: radial-gradient(circle at 30% 30%, #2b2f3d, #12151d);
-  border: 1px solid var(--color-border);
+  color: var(--color-peru);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(91, 84, 160, 0.55), transparent 70%),
+    var(--color-black);
+  border: 2px solid var(--color-sienna);
   flex-shrink: 0;
 }
 
@@ -123,11 +125,12 @@
   flex-wrap: wrap;
 }
 
+/* Fire Brick con texto blanco da 6.3:1 de contraste */
 .episode {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #111;
-  background: var(--color-yellow);
+  color: #fff;
+  background: var(--color-fire-brick);
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -164,4 +167,18 @@
 
 .tags :global(.ant-tag) {
   margin: 0;
+}
+
+/* chips de planetas por película */
+.planetTag:global(.ant-tag) {
+  background: rgba(91, 84, 160, 0.22);
+  border-color: var(--color-slate-blue);
+  color: var(--color-text);
+}
+
+/* resumen con todos los planetas */
+.summaryTag:global(.ant-tag) {
+  background: rgba(110, 52, 48, 0.35);
+  border-color: var(--color-sienna);
+  color: var(--color-peru);
 }

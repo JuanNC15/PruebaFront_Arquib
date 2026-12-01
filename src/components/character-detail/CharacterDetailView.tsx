@@ -111,7 +111,9 @@ export function CharacterDetailView({ character }: Props) {
                   <ul className={styles.tags} aria-label={`Planetas que aparecen en ${film.title}`}>
                     {film.planets.map((planet) => (
                       <li key={planet.id}>
-                        <Tag icon={<EnvironmentOutlined aria-hidden />}>{planet.name}</Tag>
+                        <Tag className={styles.planetTag} icon={<EnvironmentOutlined aria-hidden />}>
+                          {planet.name}
+                        </Tag>
                       </li>
                     ))}
                   </ul>
@@ -130,7 +132,7 @@ export function CharacterDetailView({ character }: Props) {
           <ul className={styles.tags}>
             {character.planets.map((planet) => (
               <li key={planet.id}>
-                <Tag color="gold">{planet.name}</Tag>
+                <Tag className={styles.summaryTag}>{planet.name}</Tag>
               </li>
             ))}
           </ul>

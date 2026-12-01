@@ -1,41 +1,50 @@
 import { theme, type ThemeConfig } from 'antd';
 
-// Paleta pensada alrededor del amarillo de los créditos de apertura.
-// El amarillo solo se usa para CTAs principales y acentos, el resto es neutro
-// para no cansar la vista.
+// Paleta sacada del póster de la Edición Especial de 1997.
+// Los cinco colores base son los del póster; el resto son tonos derivados
+// para superficies y textos, porque varios de los base no dan contraste
+// suficiente como color de texto sobre el negro.
 export const palette = {
-  yellow: '#ffe81f',
-  yellowHover: '#fff176',
-  background: '#07080c',
-  surface: '#10131b',
-  surfaceRaised: '#161a24',
-  border: '#232838',
-  text: '#ece9df',
-  textMuted: '#9aa0ae',
-  danger: '#ff6b6b',
+  // base del póster
+  fireBrick: '#b13214',
+  peru: '#d7935e',
+  darkSlateBlue: '#5b54a0',
+  black: '#0e090c',
+  sienna: '#6e3430',
+
+  // derivados
+  peruHover: '#e4a978',
+  surface: '#1a1114',
+  surfaceRaised: '#231719',
+  border: '#3a2427',
+  text: '#f3e7da',
+  textMuted: '#b8a496',
+  // Fire Brick tal cual no se lee como texto sobre negro (3:1), uso una versión más clara
+  danger: '#e8664a',
 } as const;
 
 export const appTheme: ThemeConfig = {
   algorithm: theme.darkAlgorithm,
   cssVar: { key: 'archivo' },
   token: {
-    colorPrimary: palette.yellow,
-    colorInfo: palette.yellow,
+    colorPrimary: palette.peru,
+    colorInfo: palette.darkSlateBlue,
+    colorLink: palette.peru,
     colorError: palette.danger,
-    colorBgBase: palette.background,
+    colorBgBase: palette.black,
     colorBgContainer: palette.surface,
     colorBgElevated: palette.surfaceRaised,
     colorBorder: palette.border,
     colorBorderSecondary: palette.border,
     colorTextBase: palette.text,
     colorTextSecondary: palette.textMuted,
-    borderRadius: 10,
+    borderRadius: 12,
     fontFamily: 'var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
   },
   components: {
     Button: {
-      // con fondo amarillo el texto blanco no pasa contraste, va oscuro
-      primaryColor: '#111',
+      // sobre el Peru el texto negro da 7.7:1, el blanco no alcanza
+      primaryColor: palette.black,
       fontWeight: 600,
     },
     Modal: {

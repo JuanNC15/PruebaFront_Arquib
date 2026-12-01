@@ -147,7 +147,21 @@ Los tipos salen del schema real con `client-preset` de GraphQL Code Generator (`
 
 ### UI
 
-Ant Design con `darkAlgorithm` y una paleta basada en el amarillo de los créditos de apertura (`src/theme/theme.ts`). El amarillo se reserva para la acción principal ("Ver detalle"); las acciones secundarias (copiar enlace, cargar más) usan botones neutros. El layout y los detalles visuales están en CSS Modules. La tarjeta usa un "stretched link": toda la tarjeta es clickeable, pero hay un único elemento enfocable.
+Ant Design con `darkAlgorithm` y la paleta del póster de la Edición Especial de 1997:
+
+| Color | Hex | Uso |
+|---|---|---|
+| Fire Brick | `#B13214` | Insignias de episodio (con texto blanco), degradados de las tarjetas |
+| Peru | `#D7935E` | Acción principal ("Ver detalle"), marca, foco y acentos |
+| Dark Slate Blue | `#5B54A0` | Resplandor del fondo, chips de episodios y planetas |
+| Black | `#0E090C` | Fondo y texto sobre el botón principal |
+| Sienna | `#6E3430` | Bordes, aro del avatar y resumen de planetas |
+
+Revisé el contraste de cada combinación. Peru sobre el negro da 7.7:1 y el texto blanco sobre Fire Brick da 6.3:1. Fire Brick, Sienna y Dark Slate Blue no llegan a 4.5:1 como color de texto sobre el negro, así que solo se usan como fondo, borde o decoración. Para los errores uso una versión más clara del Fire Brick (`#E8664A`).
+
+Los colores están definidos una sola vez: en `src/theme/theme.ts` para Ant Design y como variables CSS con roles (`--color-primary`, `--color-surface`, etc.) en `globals.css` para los CSS Modules.
+
+Las tarjetas tienen una franja superior tipo póster, con un degradado de la paleta y estrellas hechas con CSS. Hay tres variantes de degradado; cada personaje recibe siempre la misma porque se calcula a partir de su id, así el servidor y el navegador pintan lo mismo. La acción principal es la única que usa el color Peru de fondo; las secundarias (copiar enlace, cargar más) usan botones neutros. Cada tarjeta usa un "stretched link": toda la tarjeta es clickeable, pero hay un único elemento enfocable.
 
 ## Tests
 
@@ -175,6 +189,7 @@ Trabajé con una rama por funcionalidad y commits con [Conventional Commits](htt
 6. `feat/buscador`: búsqueda con debounce
 7. `test/componentes`: Vitest, RTL y CI
 8. `docs/readme`: este archivo
+9. `feat/paleta-poster`: paleta del póster de 1997 y tarjetas más grandes
 
 Cada rama sale de la anterior y entra a `main` con su Pull Request, en ese orden.
 

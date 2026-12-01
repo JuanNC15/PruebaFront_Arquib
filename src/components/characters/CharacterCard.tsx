@@ -9,6 +9,16 @@ type Props = {
   films?: readonly FilmBadge[];
 };
 
+const BANNER_VARIANTS = 3;
+
+// Cada personaje queda siempre con el mismo degradado. Sale del id y no de
+// Math.random para que el servidor y el navegador pinten lo mismo.
+function bannerVariant(id: string): number {
+  let sum = 0;
+  for (const char of id) sum += char.charCodeAt(0);
+  return sum % BANNER_VARIANTS;
+}
+
 export function CharacterCard({ character, films = [] }: Props) {
   const name = character.name ?? 'Personaje sin nombre';
   const titleId = `character-${character.id}`;
@@ -21,9 +31,13 @@ export function CharacterCard({ character, films = [] }: Props) {
   ].filter(Boolean);
 
   return (
-    <article className={styles.card} aria-labelledby={titleId}>
-      <div className={styles.avatar} aria-hidden="true">
-        {getInitials(name)}
+    <article
+      className={styles.card}
+      data-variant={bannerVariant(character.id)}
+      aria-labelledby={titleId}
+    >
+      <div className={styles.banner} aria-hidden="true">
+        <span className={styles.avatar}>{getInitials(name)}</span>
       </div>
 
       <div className={styles.body}>
@@ -50,11 +64,13 @@ export function CharacterCard({ character, films = [] }: Props) {
         )}
       </div>
 
-      {/* El link se estira sobre toda la tarjeta con CSS, pero sigue siendo
-          un único elemento enfocable para teclado y lectores de pantalla */}
-      <Link href={characterPath(character.id)} scroll={false} className={styles.cta}>
-        Ver detalle<span className="sr-only"> de {name}</span>
-      </Link>
+      <div className={styles.footer}>
+        {/* El link se estira sobre toda la tarjeta con CSS, pero sigue siendo
+            un único elemento enfocable para teclado y lectores de pantalla */}
+        <Link href={characterPath(character.id)} scroll={false} className={styles.cta}>
+          Ver detalle<span className="sr-only"> de {name}</span>
+        </Link>
+      </div>
     </article>
   );
 }
